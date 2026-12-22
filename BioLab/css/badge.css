@@ -1,0 +1,77 @@
+/* The library has no bottom navigation, so use the device inset there. */
+:root {
+  --credit-gap: 8px;
+  --credit-space: calc(var(--credit-height, 24px) + 2 * var(--credit-gap));
+}
+#dr-king-wunna-badge {
+  position: fixed;
+  right: calc(10px + env(safe-area-inset-right, 0px));
+  bottom: calc(var(--credit-nav-height, env(safe-area-inset-bottom, 0px)) + var(--credit-gap));
+  z-index: 1001;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 4px 9px;
+  border: 1px solid #a7d9c9;
+  border-radius: 999px;
+  background: #e5f6ef;
+  color: #15594c;
+  box-shadow: 0 3px 12px #25354c20;
+  font:
+    700 11px/1.2 system-ui,
+    sans-serif;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+#dr-king-wunna-badge::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #087f72;
+}
+
+@media screen {
+  /* Allow the last item to scroll clear of the credit and the fixed bar. */
+  body:not(.fit-card-view) main#app {
+    padding-bottom: calc(var(--credit-nav-height, 100px) + var(--credit-space));
+  }
+
+  /* In study mode the bar is in the layout, below the answer controls.
+     Reserve room outside its measured height, including on short screens. */
+  body.fit-card-view .footer-nav {
+    margin-top: var(--credit-space);
+  }
+
+  /* Keep the fixed credit clear of modal controls on narrow screens. */
+  @media (max-width: 840px) {
+    dialog[open]:has(> #dr-king-wunna-badge) {
+      bottom: calc(var(--credit-nav-height, 0px) + var(--credit-space));
+      max-height: min(90dvh, calc(100dvh - var(--credit-nav-height, 0px) - var(--credit-space) - 12px));
+    }
+  }
+}
+@media print {
+  #dr-king-wunna-badge {
+    display: none;
+  }
+}
+@media screen {
+  /* Retain the same bottom edge when the study page scrolls in landscape. */
+  html.short-study body.fit-card-view .footer-nav,
+  html.short-study body:not(.fit-card-view) .footer-nav {
+    position: fixed;
+    bottom: 0;
+    inset-inline: 0;
+    margin: 0;
+  }
+  html.short-study body main#app {
+    padding-bottom: calc(var(--credit-nav-height, 75px) + var(--credit-space) + 12px) !important;
+  }
+  html.short-study,
+  html.short-study:not(.fit-study) {
+    scroll-padding-bottom: calc(var(--credit-nav-height, 75px) + var(--credit-space));
+  }
+}

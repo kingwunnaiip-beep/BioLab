@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>BioLab 6.1 · Chapter 2</title>
+    <link rel="stylesheet" href="../css/biolab.css" />
+    <link rel="stylesheet" href="../css/chapters1-6.css" />
+    <link rel="stylesheet" href="../css/navigation.css" />
+    <link rel="stylesheet" href="../css/badge.css" />
+    <link rel="stylesheet" href="../css/branding.css">
+    <link rel="stylesheet" href="../css/typefaces.css">
+    <link rel="stylesheet" href="../css/typography.css">
+  </head>
+  <body>
+    <header>
+      <a href="../index.html" class="brand" aria-label="Dr King Wunna · BioLab chapter list" title="All chapters">
+        <img class="kw-logo" src="../images/King.PNG" alt="Dr King Wunna" width="56" height="56">
+        <span class="brand-copy">Bio<em>Lab</em><small><span>IGCSE Biology · </span>Chapter 2<span> · v6.1</span></small></span>
+      </a>
+      <div class="header-right">
+        <span class="xp" id="xp"></span
+        ><button class="small" id="saveBadge" data-action="openSettings" aria-label="Local save status">
+          Saved</button
+        ><button class="small" data-action="home">Home</button
+        ><button class="small gear" data-action="openSettings" aria-label="Settings" title="Settings">
+          ⚙
+        </button>
+      </div>
+    </header>
+    <main id="app"></main>
+    <dialog id="cloudDialog12">
+      <div class="row">
+        <h2 class="grow">Student connection</h2>
+        <button data-action="closeDialog">✕</button>
+      </div>
+      <p id="cloudStatus12" role="status">Offline study</p>
+      <form id="cloudForm12" data-action="connect12">
+        <label>Student ID<input id="student12" required maxlength="40" autocomplete="username" /></label
+        ><label
+          >Private access code<input id="code12" type="password" required maxlength="200" autocomplete="off"
+        /></label>
+        <p class="tiny muted">
+          Your practice results, assessment marks and estimated active time are shared with your teacher. No
+          written answers are transmitted. Use your own assigned account.
+        </p>
+        <button class="primary" type="submit">Connect</button>
+      </form>
+      <div id="cloudActions12" hidden>
+        <button data-action="send12">Sync now</button> <button data-action="disconnect12">Disconnect</button>
+      </div>
+    </dialog>
+    <nav class="footer-nav" aria-label="Main navigation">
+      <button data-nav="home" data-action="home">⌂ Home</button
+      ><button data-nav="feed" data-action="resumePractice">▤ Practice</button
+      ><button data-nav="lab" data-action="lab">⚗ Explore</button
+      ><button data-nav="learn" data-action="learn">▣ Learn</button
+      ><button data-nav="calculate" data-action="calculate">＋ Calculate</button
+      ><button data-nav="review" data-action="review">↺ Review</button
+      ><button data-nav="exam" data-action="exam">✎ Exam</button>
+    </nav>
+    <dialog id="settings" aria-labelledby="settingsTitle">
+      <div class="row settings-top">
+        <h2 id="settingsTitle" class="grow">Settings</h2>
+        <button data-action="closeSettings" aria-label="Close settings">✕</button>
+      </div>
+      <p class="font-scope">Font changes are saved for this chapter in this browser.</p>
+      <div id="fontControls"></div>
+      <label class="haptic-toggle"
+        ><input id="dark60" type="checkbox" data-action="theme60" /> Dark reading mode</label
+      >
+      <section class="haptic-settings" aria-labelledby="hapticTitle">
+        <h3 id="hapticTitle">Haptic feedback</h3>
+        <label class="haptic-toggle"
+          ><input id="hapticEnabled" type="checkbox" data-action="setHaptic" /> Vibrate on taps and
+          answers</label
+        ><label class="haptic-toggle"
+          ><input id="visualEnabled52" type="checkbox" data-action="setVisual52" /> Animated correct /
+          incorrect feedback</label
+        >
+        <p id="hapticStatus" class="tiny muted" aria-live="polite"></p>
+        <button class="small" id="hapticTest" data-action="testHaptic">Test vibration</button>
+        <p class="tiny muted">
+          A short tap for selection, two light pulses for correct answers, a longer pulse for incorrect
+          answers. Visual feedback always remains available.
+        </p>
+      </section>
+      <div class="sync-preference">
+        <div><strong>Student connection</strong></div>
+        <button class="small" id="cloud12" data-action="openCloud12" aria-label="Student connection">Connect</button>
+      </div>
+      <details class="lesson">
+        <summary>Progress & backup</summary>
+        <p class="tiny muted">Export your study progress before changing browser or clearing data.</p>
+        <div class="row">
+          <button data-action="exportData">Export JSON</button
+          ><label
+            >Import backup<input type="file" accept="application/json,.json" data-action="importData"
+          /></label>
+        </div>
+        <button class="small reset" data-action="resetProgress">Reset all study progress</button>
+      </details>
+      <div class="settings-bottom">
+        <button data-action="resetFonts">Reset fonts</button>
+        <button class="primary grow" data-action="closeSettings">Done</button>
+      </div>
+    </dialog>
+    <script src="../js/typography.js"></script>
+    <script src="../js/content/chapter2.js"></script>
+    <script src="../js/chapter2.js"></script>
+    <script src="../js/controls.js"></script>
+    <div id="dr-king-wunna-badge">Dr King Wunna</div>
+    <div id="bioFeedback52" role="status" aria-live="polite"></div>
+    <script src="../js/footer.js"></script>
+  </body>
+</html>

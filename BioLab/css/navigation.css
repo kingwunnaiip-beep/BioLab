@@ -1,0 +1,15 @@
+a.brand {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+a.brand:hover em {
+  text-decoration: underline;
+}
+a.brand:focus-visible {
+  outline: 3px solid var(--mint);
+  outline-offset: 4px;
+}
+#settings details.lesson {
+  margin-top: 20px;
+}

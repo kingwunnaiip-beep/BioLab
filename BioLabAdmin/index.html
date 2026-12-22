@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>Admin portal · BioLab</title>
+    <link rel="icon" href="/images/King.PNG" />
+    <link rel="stylesheet" href="/css/typefaces.css" />
+    <link rel="stylesheet" href="/admin/admin.css" />
+    <script src="/admin/admin.js" defer></script>
+  </head>
+  <body>
+    <noscript>Enable JavaScript to use the BioLab admin portal.</noscript>
+    <section id="signin" hidden>
+      <div class="signin-shell">
+        <div class="splash">
+          <div class="brand">
+            <img src="/images/King.PNG" alt="Dr King Wunna" /><span>Bio<b>Lab</b></span>
+          </div>
+          <div class="splash-copy">
+            <span class="kicker">IGCSE Biology</span>
+            <h1>Your classroom,<br />in one place.</h1>
+            <p>Manage students, publish chapters and track practice across the course.</p>
+          </div>
+          <img class="splash-art" src="/images/botany.svg" alt="" />
+        </div>
+        <form id="signin-form">
+          <span class="lock" data-icon="lock"></span>
+          <h2>Admin sign in</h2>
+          <p>Enter the password you set when you started BioLab.</p>
+          <input type="text" name="username" value="admin" autocomplete="username" hidden />
+          <label
+            >Admin password
+            <span class="password"
+              ><input
+                type="password"
+                required
+                name="password"
+                autocomplete="current-password"
+                maxlength="256" />
+              <button
+                type="button"
+                data-action="show-password"
+                data-icon="eye"
+                aria-label="Show password"
+              ></button
+            ></span>
+          </label>
+          <div class="error" role="alert"></div>
+          <button type="submit" class="primary">Sign in <span data-icon="arrow"></span></button>
+          <a class="quiet" href="/">Return to study library</a>
+        </form>
+      </div>
+    </section>
+    <div id="shell" hidden>
+      <aside id="rail">
+        <a href="#overview" class="brand"
+          ><img src="/images/King.PNG" alt="Dr King Wunna" /><span>Bio<b>Lab</b></span></a
+        >
+        <div class="rail-title">Classroom</div>
+        <nav id="menu" aria-label="Manage classroom"></nav>
+        <div class="rail-title">Account</div>
+        <nav aria-label="Manage account">
+          <a href="#settings"><span data-icon="settings"></span>Settings</a>
+          <a href="/" target="_blank" rel="noopener"
+            ><span data-icon="book"></span>Study library<span class="out" data-icon="external"></span
+          ></a>
+        </nav>
+        <div class="rail-bottom">
+          <button data-action="logout"><span data-icon="logout"></span>Sign out</button>
+        </div>
+      </aside>
+      <button id="scrim" aria-label="Close menu" data-action="toggle-menu"></button>
+      <div id="main">
+        <header class="top">
+          <button
+            class="icon-btn menu-toggle"
+            data-action="toggle-menu"
+            data-icon="menu"
+            aria-label="Menu"
+            aria-controls="rail"
+            aria-expanded="false"
+          ></button>
+          <span class="course">IGCSE Biology</span><span class="slash">/</span><span>Admin portal</span>
+          <button
+            class="icon-btn"
+            data-action="refresh"
+            data-icon="refresh"
+            aria-label="Refresh data"
+            title="Refresh data"
+          ></button>
+          <a href="#settings" class="user"
+            ><b>KW</b><span>Dr King Wunna<small>Administrator</small></span></a
+          >
+        </header>
+        <main id="content"></main>
+      </div>
+    </div>
+    <dialog id="modal" aria-labelledby="dialog-title"></dialog>
+    <div id="toast" role="status" hidden></div>
+  </body>
+</html>

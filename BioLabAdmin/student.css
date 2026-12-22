@@ -1,0 +1,236 @@
+/* Classroom controls use the existing library and reading-mode colors. */
+.school-area,
+.school-dialog,
+.school-admin,
+.school-profile {
+  color: var(--type-text, #1c3546);
+  font:
+    400 15px/1.45 system-ui,
+    sans-serif;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.school-area {
+  margin: 16px 0 -4px;
+  border: 1px solid #d9e6e6;
+  border-radius: 16px;
+  background: #fff;
+  overflow: hidden;
+}
+.school-profile {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px;
+}
+.school-identity {
+  min-width: 0;
+}
+.school-profile strong {
+  font-weight: 700;
+}
+.school-status,
+.school-group {
+  font-size: 13px;
+  color: var(--type-sub, #48616c);
+  margin-top: 2px;
+}
+.school-group {
+  font-weight: 650;
+  color: var(--type-mint, #08786b);
+}
+.school-action,
+#settings .school-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  cursor: pointer;
+  font:
+    650 14px/1.35 system-ui,
+    sans-serif;
+  color: #fff;
+  text-decoration: none;
+  background: #08796b;
+  border: 1px solid #08796b;
+  border-radius: 11px;
+  padding: 10px 16px;
+  min-height: 42px;
+}
+.school-action:hover,
+#settings .school-action:hover {
+  background: #066456;
+}
+.school-action:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+#settings .school-profile {
+  padding: 12px;
+  border: 1px solid var(--type-line);
+  border-radius: 13px;
+  margin: 8px 0 16px;
+  background: var(--type-soft);
+  font-size: 14px;
+}
+#settings .school-action {
+  padding: 8px 11px;
+  color: var(--type-mint);
+  background: var(--type-bg);
+  border: 1px solid var(--type-line);
+}
+#settings .school-action:hover {
+  background: var(--type-field);
+  border-color: var(--type-mint);
+}
+.school-notice {
+  display: flex;
+  gap: 12px;
+  padding: 14px 20px;
+  background: #eff9f6;
+  border-top: 1px solid #daebe7;
+  font-size: 14px;
+  white-space: pre-wrap;
+}
+.school-notice strong {
+  flex: none;
+  color: #096c61;
+}
+.school-admin {
+  display: inline-block;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  margin-top: 16px;
+  padding: 7px 10px;
+  font-size: 13px;
+  color: #506474;
+  border-radius: 8px;
+  background: #fff;
+}
+.school-admin:hover {
+  color: #08786b;
+}
+.library nav .class-empty {
+  grid-column: 1 / -1;
+  max-width: none;
+  padding: 24px;
+  border-radius: 14px;
+  border: 1px solid #d9e6e6;
+  background: #fff;
+  text-align: center;
+}
+.school-dialog {
+  background: white;
+  width: min(420px, 94vw);
+  max-height: 92vh;
+  max-height: 92dvh;
+  overflow: auto;
+  color: #1c3546;
+  padding: 24px;
+  border: 1px solid #d9e6e6;
+  border-radius: 22px;
+  box-shadow: 0 20px 65px #10294140;
+}
+.school-dialog::backdrop {
+  background: #152a3e66;
+  backdrop-filter: blur(3px);
+}
+.school-dialog-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.school-dialog h2 {
+  margin: 0;
+  font-size: 24px;
+  letter-spacing: -0.035em;
+}
+.school-dialog-top button {
+  margin: 0;
+  padding: 0;
+  border-radius: 50%;
+  background: #f7f9fb;
+  color: #506474;
+  border: 1px solid #d7e2e8;
+  font:
+    400 22px/1 system-ui,
+    sans-serif;
+  height: 36px;
+  width: 36px;
+  cursor: pointer;
+}
+.school-dialog label {
+  display: block;
+  font-weight: 650;
+  font-size: 14px;
+  margin: 14px 0;
+}
+.school-dialog input {
+  display: block;
+  margin-top: 6px;
+  padding: 11px 12px;
+  font:
+    400 16px/1.4 system-ui,
+    sans-serif;
+  border: 1px solid #bfcfd6;
+  border-radius: 11px;
+  width: 100%;
+  background: #f8fafb;
+  color: #1c3546;
+}
+.school-privacy {
+  color: #365761;
+  font-size: 13px;
+  margin: 17px 0;
+  padding: 12px;
+  background: #eff9f6;
+  border-radius: 12px;
+}
+.school-error:not(:empty) {
+  color: #9d2b48;
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+.school-dialog .school-action {
+  width: 100%;
+  min-height: 46px;
+}
+.school-dialog :focus-visible,
+.school-action:focus-visible,
+.school-admin:focus-visible {
+  outline: 3px solid #0b776a;
+  outline-offset: 3px;
+}
+@media (max-width: 530px) {
+  .school-area {
+    margin-top: 12px;
+  }
+  .school-profile {
+    padding: 13px 14px;
+    gap: 8px;
+  }
+  .school-profile strong {
+    font-size: 14px;
+  }
+  .school-action {
+    padding-inline: 11px;
+    font-size: 13px;
+  }
+  .school-notice {
+    display: grid;
+    gap: 4px;
+    padding: 12px 14px;
+  }
+  .school-dialog {
+    padding: 18px;
+  }
+}
+@media (max-width: 380px) {
+  .school-profile {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

@@ -1,0 +1,156 @@
+/* The header and the fixed watermark share the same local logo. */
+.library-brand,
+header a.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.kw-logo {
+  flex: none;
+  display: block;
+  width: 54px;
+  height: 54px;
+  object-fit: contain;
+  background: white;
+}
+.library-brand .kw-logo {
+  width: 62px;
+  height: 62px;
+}
+.brand-copy {
+  min-width: 0;
+  line-height: 1.18;
+}
+.brand-copy small {
+  line-height: 1.4;
+  margin-top: 3px;
+}
+body.fit-card-view .kw-logo {
+  width: 40px;
+  height: 40px;
+}
+
+/* The photo is painted underneath every page element, including text and controls. */
+@media screen {
+  body {
+    isolation: isolate;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: center center / cover no-repeat url("../images/King.PNG");
+    opacity: 0.083;
+    pointer-events: none;
+    user-select: none;
+  }
+  @media (max-width: 767px) {
+    body::before {
+      background-size: min(88vw, 78vh) auto;
+    }
+  }
+  /* Leave the photo in the margins and gaps. The original component
+     styles supply solid backgrounds for cards, exercises and diagrams. */
+  .dark60 body::before {
+    opacity: 0.055;
+  }
+  header, .footer-nav, .sim-toolbar {
+    background-color: var(--bg, #fff);
+  }
+  #app > :where(h1, h2, h3, p, .eyebrow, .row, .tiny, .sim-lab),
+  #app :where(.learning-hub, .section:not(.card)) > :where(h1, h2, h3, p, .eyebrow),
+  #app :where(.feedtop, .feed > .row) {
+    background-color: var(--bg);
+  }
+}
+
+@media (max-width: 700px) {
+  header a.brand {
+    gap: 7px;
+  }
+  .kw-logo,
+  body.fit-card-view .kw-logo {
+    width: 40px;
+    height: 40px;
+  }
+  .library-brand {
+    gap: 9px;
+  }
+  .library-brand .kw-logo {
+    width: 48px;
+    height: 48px;
+  }
+  header .brand small {
+    letter-spacing: 0.08em;
+  }
+  body > header:has(.brand) {
+    padding-inline: max(8px, env(safe-area-inset-left));
+    gap: 6px;
+  }
+  body > header .header-right {
+    gap: 4px;
+    min-width: 0;
+    flex: 0 1 auto;
+  }
+  body > header a.brand {
+    flex: none;
+    font-size: 18px;
+  }
+  body > header .brand small {
+    max-width: 104px;
+    font-size: 8px;
+  }
+  body > header .header-right .xp {
+    font-size: 11px;
+    padding: 4px 6px;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.25;
+  }
+  body > header .header-right button.small {
+    padding: 6px 8px;
+  }
+}
+@media (max-width: 550px) {
+  body > header a.brand small {
+    font-size: 9px;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+  }
+  .brand-copy small span {
+    display: none;
+  }
+  body > header .header-right button.small {
+    padding: 6px;
+    font-size: 12px;
+  }
+  body > header .header-right #cloud12 {
+    font-size: 10px;
+  }
+}
+@media (max-width: 380px) {
+  header a.brand {
+    gap: 5px;
+  }
+  .kw-logo,
+  body.fit-card-view .kw-logo {
+    width: 34px;
+    height: 34px;
+  }
+  body > header:has(#cloud12) .header-right {
+    gap: 2px;
+  }
+  body > header:has(#cloud12) .header-right .xp {
+    font-size: 10px;
+    padding: 4px;
+  }
+  body > header:has(#cloud12) .header-right button.small {
+    font-size: 11px;
+    padding: 4px;
+  }
+  body > header:has(#cloud12) .header-right #cloud12 {
+    font-size: 10px;
+  }
+}

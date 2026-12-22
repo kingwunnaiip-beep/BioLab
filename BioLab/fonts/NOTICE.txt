@@ -1,0 +1,33 @@
+BioLab includes the following Latin web fonts from Google Fonts.
+
+Atkinson Hyperlegible
+Copyright 2020 Braille Institute of America, Inc.
+License in licenses/atkinson-hyperlegible.txt
+
+Inter
+Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)
+License in licenses/inter.txt
+
+JetBrains Mono
+Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)
+License in licenses/jetbrains-mono.txt
+
+Lexend
+Copyright 2019 The Lexend Project Authors (https://github.com/googlefonts/lexend)
+License in licenses/lexend.txt
+
+Lora
+Copyright 2011 The Lora Project Authors (https://github.com/cyrealtype/Lora-Cyrillic), with Reserved Font Name "Lora".
+License in licenses/lora.txt
+
+Nunito
+Copyright 2014 The Nunito Project Authors (https://github.com/googlefonts/nunito)
+License in licenses/nunito.txt
+
+Roboto Slab
+Copyright 2018 The Roboto Slab Project Authors (https://github.com/googlefonts/robotoslab)
+License in licenses/roboto-slab.txt
+
+Source Serif 4
+© 2014 - 2021 Adobe Systems Incorporated (http://www.adobe.com/), with Reserved Font Name ‘Source’.
+License in licenses/source-serif-4.txt

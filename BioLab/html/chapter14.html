@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>BioLab 6.2 · Chapter 14</title>
+    <link rel="stylesheet" href="../css/biolab.css" />
+    <link rel="stylesheet" href="../css/chapters9-10.css" />
+    <link rel="stylesheet" href="../css/navigation.css" />
+    <link rel="stylesheet" href="../css/badge.css" />
+    <link rel="stylesheet" href="../css/branding.css">
+    <link rel="stylesheet" href="../css/typefaces.css">
+    <link rel="stylesheet" href="../css/typography.css">
+  </head>
+  <body>
+    <header>
+      <a href="../index.html" class="brand" aria-label="Dr King Wunna · BioLab chapter list" title="All chapters">
+        <img class="kw-logo" src="../images/King.PNG" alt="Dr King Wunna" width="56" height="56">
+        <span class="brand-copy">Bio<em>Lab</em><small><span>IGCSE Biology · </span>Chapter 14<span> · v6.2</span></small></span>
+      </a>
+      <div class="header-right">
+        <span class="xp" id="xp"></span
+        ><button class="small" id="saveBadge" data-action="openSettings" aria-label="Local save status">
+          Saved</button
+        ><button class="small" data-action="home">Home</button
+        ><button class="small gear" data-action="openSettings" aria-label="Settings" title="Settings">
+          ⚙
+        </button>
+      </div>
+      <div id="saveWarning62" role="alert" hidden>
+        <button type="button" data-action="openSettings"></button>
+      </div>
+    </header>
+    <main id="app"></main>
+    <nav class="footer-nav" aria-label="Main navigation">
+      <button data-nav="home" data-action="home">⌂ Home</button
+      ><button data-nav="feed" data-action="resumePractice">▤ Practice</button
+      ><button data-nav="lab" data-action="lab">⚗ Explore</button
+      ><button data-nav="learn" data-action="learn">▣ Learn</button
+      ><button data-nav="calculate" data-action="calculate">＋ Calculate</button
+      ><button data-nav="review" data-action="review">↺ Review</button
+      ><button data-nav="exam" data-action="exam">✎ Exam</button>
+    </nav>
+    <dialog id="settings" aria-labelledby="settingsTitle">
+      <div class="row settings-top">
+        <h2 id="settingsTitle" class="grow">Settings</h2>
+        <button data-action="closeSettings" aria-label="Close settings">✕</button>
+      </div>
+      <p class="font-scope">Font changes are saved for this chapter in this browser.</p>
+      <section id="saveRecovery62" hidden aria-label="Progress recovery">
+        <p id="saveProblem62" role="alert" hidden></p>
+        <button id="exportTab62" data-action="exportData" hidden>Export this tab</button>
+        <button id="retrySave62" data-action="store" hidden>Retry save</button>
+        <button id="reopen62" data-action="reloadSaved62" hidden>Load browser copy</button>
+        <button id="downloadRaw62" data-action="downloadRaw" hidden>Download original data</button>
+        <button id="recoverDraft62" data-action="recoverDraft" hidden>Download unsaved backup</button>
+        <button id="dropDraft62" data-action="clearDraft62" hidden>Discard unsaved backup</button>
+        <button id="downloadPrevious62" data-action="previous62" hidden>Download pre-import backup</button>
+        <p class="tiny muted" id="saveTip62"></p>
+      </section>
+      <div id="fontControls"></div>
+      <label class="haptic-toggle"
+        ><input id="dark60" type="checkbox" data-action="theme60" /> Dark reading mode</label
+      >
+      <section class="haptic-settings" aria-labelledby="hapticTitle">
+        <h3 id="hapticTitle">Haptic feedback</h3>
+        <label class="haptic-toggle"
+          ><input id="hapticEnabled" type="checkbox" data-action="setHaptic" /> Vibrate on taps and
+          answers</label
+        ><label class="haptic-toggle"
+          ><input id="visualEnabled52" type="checkbox" data-action="setVisual52" /> Animated correct /
+          incorrect feedback</label
+        >
+        <p id="hapticStatus" class="tiny muted" aria-live="polite"></p>
+        <button class="small" id="hapticTest" data-action="testHaptic">Test vibration</button>
+        <p class="tiny muted">
+          A short tap for selection, two light pulses for correct answers, a longer pulse for incorrect
+          answers. Visual feedback always remains available.
+        </p>
+      </section>
+      <details class="lesson">
+        <summary>Progress & backup</summary>
+        <p class="tiny muted">
+          To move work from 6.1, export there first and import the JSON backup here. Backups include readable
+          answers, exam drafts and lab notes. Save them privately before changing browsers or clearing data.
+          Use one tab per learner.
+        </p>
+        <div class="row">
+          <button data-action="exportData">Export JSON</button
+          ><label
+            >Import backup<input type="file" accept="application/json,.json" data-action="importData"
+          /></label>
+        </div>
+        <button class="small reset" data-action="resetProgress">Reset all study progress</button>
+      </details>
+      <div class="settings-bottom">
+        <button data-action="resetFonts">Reset fonts</button>
+        <button class="primary grow" data-action="closeSettings">Done</button>
+      </div>
+    </dialog>
+    <script src="../js/typography.js"></script>
+    <script src="../js/content/chapter14.js"></script>
+    <script src="../js/chapter14.js"></script>
+    <script src="../js/controls.js"></script>
+    <div id="dr-king-wunna-badge">Dr King Wunna</div>
+    <div id="bioFeedback52" role="status" aria-live="polite"></div>
+    <script src="../js/footer.js"></script>
+  </body>
+</html>

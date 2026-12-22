@@ -1,0 +1,105 @@
+BioLab | Dr King Wunna
+Classroom edition for IGCSE Biology, Chapters 1–20
+
+FIRST START
+
+1. Extract the whole ZIP. Keep both BioLab and BioLabAdmin inside
+   BioLab-Classroom. Use Python 3.10 or newer from https://www.python.org/
+   and a current browser. No additional Python packages are needed.
+
+2. Open the BioLab-Classroom folder.
+   Windows   Double-click Start BioLab.bat, or run py -3 start.py
+   macOS     Run python3 start.py in Terminal from that folder.
+             Start BioLab.command is also included.
+   Linux     Run python3 start.py in a terminal from that folder.
+
+3. In the terminal, choose a unique administrator password of 10 to 256
+   characters and enter it twice. Typing is hidden. Keep the terminal open.
+
+4. In your browser, open the address for the page you want.
+   Administrator   http://127.0.0.1:3000/admin/
+   Study library   http://127.0.0.1:3000/
+
+   Use the exact address printed by the server, including 127.0.0.1.
+   Sign in to the admin page using the password from step 3.
+
+   To stop the server, press Ctrl+C. Run the same launcher to return.
+   For another port, use python3 start.py --port 3030, or on Windows
+   py -3 start.py --port 3030. A new port uses separate browser storage.
+
+GET STARTED WITH A CLASS
+
+* Open Students and select Add student. Choose a name, a unique student ID
+  and, optionally, a group. Copy the access code while it is visible.
+  Give the ID and code privately to the student. A replacement code ends
+  existing student sessions. Disabling an account preserves its reports.
+* Students select Student sign in on the study library before practising.
+  To try both roles on one computer, use a different browser profile for
+  the student. Sign out of the admin portal before sharing a computer.
+* Select Chapters to change a title on the cover or publish or hide a
+  chapter. Changes take effect on the next page load. The chapter's
+  lessons and questions remain intact. Hiding does not erase results
+  or recall copies a learner has already opened or downloaded.
+* Class notice displays one message to everyone on the study library,
+  including guests. Leave out personal details.
+* Select a bar on Overview for that chapter's report. Use Reports to
+  filter by group, student or chapter and export a CSV. Select a student
+  to see a breakdown of all 20 chapters. Use Refresh for the latest data.
+
+WHAT THE REPORTS MEAN
+
+Completion is the percentage of distinct practice questions attempted.
+Accuracy is the percentage of those questions marked correct, using the
+last recorded answer for each question. Reports also include lessons
+completed and XP. The overview totals cover active students and published
+chapters. Reports can also show disabled students and hidden chapters.
+
+Signed-in browsers report chapter totals, with no written answers. These
+are practice records provided by the browser, unsuitable for verified
+exam grades. Detailed work stays in that browser. Use one browser profile
+per student and the same device for continuity. Results from different
+devices do not merge. Reports with fewer attempts than the stored total
+for a chapter are ignored. Clearing browser storage can lose local work.
+Sign-out leaves the browser's saved work on the device.
+
+Guest study stays local and separate. The classroom server replaces the
+older connection option with its own student sign-in. It does not import
+guest records or connect to the earlier Google Sheets service.
+
+PRIVACY AND RECOVERY
+
+There is one administrator. No initial password, student accounts or
+example records ship with the download. Sessions expire after eight hours.
+Change your password in Settings. For a forgotten password, stop BioLab
+and restart it from the project folder with the following command.
+   Windows       py -3 start.py --reset-password
+   macOS/Linux   python3 start.py --reset-password
+
+The data folder is .biolab-admin in your operating system home folder.
+Its full path is printed when you start BioLab. To back up your class,
+stop BioLab and securely copy that whole folder, including school.sqlite3
+and namespace. To restore it, stop the server and restore the folder
+under the same account. Keep the data folder, backups and exported reports
+private. Protect the computer account and use disk encryption. Anyone
+with access to this account could read records or reset the password.
+
+LOCAL USE AND HOSTING
+
+This download initially runs on the computer where you start it.
+127.0.0.1 always refers to the device viewing the link. It cannot be
+shared with phones or other computers as a classroom URL.
+
+For access from other devices, arrange hosting with a trusted server
+administrator. Use an HTTPS site on a dedicated origin, persistent private
+storage, and a production WSGI service with a trusted reverse proxy. The
+Python app is BioLabAdmin.portal.Portal(data_directory, https_origin).
+Initialize the private directory with start.py first, using --data if
+needed. Keep the Python process private and forward the original Host
+and Origin headers. For local proxy testing the launcher accepts
+--public-origin https://your-school.example and keeps its loopback bind.
+Do not expose the development server, project folder or database directly.
+Only publish course materials you have permission to share.
+
+The standalone study library is still in BioLab/index.html. Its README
+applies only to that edition. Opening an HTML file or using static hosting
+alone does not run the admin portal or apply classroom changes.

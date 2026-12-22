@@ -1,0 +1,472 @@
+/* Shared font and reading preferences */
+#library-type {
+  margin-left: auto;
+  flex: none;
+  font:
+    650 17px/1.2 system-ui,
+    sans-serif;
+  color: #116c61;
+  background: #f0faf7;
+  border: 1px solid #bcded7;
+  padding: 9px 13px;
+  border-radius: 12px;
+  cursor: pointer;
+}
+#library-type:hover {
+  background: #ddf3ec;
+}
+@media (max-width: 440px) {
+  .library header {
+    gap: 9px;
+  }
+  .library header > span {
+    padding-left: 9px;
+    font-size: 12px;
+    min-width: 0;
+  }
+  #library-type {
+    padding: 9px;
+  }
+}
+.library .chapter-copy,
+.library header span,
+.library section {
+  overflow-wrap: anywhere;
+}
+.library header {
+  flex-wrap: wrap;
+}
+@media (max-width: 360px) {
+  .library header > span {
+    max-width: 76px;
+  }
+}
+#settings {
+  --type-bg: #fff;
+  --type-text: #203a4c;
+  --type-sub: #526979;
+  --type-line: #d7e2e8;
+  --type-mint: #08796b;
+  --type-soft: #edf8f4;
+  --type-field: #f7f9fb;
+  color: var(--type-text);
+  background: var(--type-bg);
+  font:
+    400 15px/1.45 system-ui,
+    sans-serif;
+  box-sizing: border-box;
+  width: min(548px, 94vw);
+  padding: 0 23px;
+  border-radius: 22px;
+  border: 1px solid var(--type-line);
+  max-height: 90vh;
+  max-height: 90dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  text-align: left;
+  box-shadow: 0 20px 65px #10294140;
+}
+.dark60 #settings,
+body.dark13 #settings {
+  --type-bg: #182434;
+  --type-text: #ecf6f8;
+  --type-line: #3b5366;
+  --type-sub: #baceda;
+  --type-mint: #82dfc5;
+  --type-soft: #1e3a3d;
+  --type-field: #213246;
+}
+#settings::backdrop {
+  background: #152a3e66;
+  backdrop-filter: blur(3px);
+}
+#settings button,
+#settings select {
+  font:
+    550 14px/1.35 system-ui,
+    sans-serif;
+  letter-spacing: normal;
+  border-radius: 11px;
+  padding: 9px 11px;
+  min-height: 40px;
+  min-width: 0;
+  margin: 0;
+  color: var(--type-text);
+  border: 1px solid var(--type-line);
+  background: var(--type-field);
+  box-shadow: none;
+  cursor: pointer;
+}
+#settings :is(button, select):hover:not(:disabled) {
+  border-color: var(--type-mint);
+}
+#settings :focus-visible,
+#library-type:focus-visible {
+  outline: 3px solid var(--type-mint, #0b776a);
+  outline-offset: 2px;
+}
+#settings .settings-top,
+#settings .settings-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  background: var(--type-bg);
+  position: sticky;
+  z-index: 2;
+  gap: 8px;
+  margin: 0;
+}
+#settings .settings-top {
+  top: 0;
+  padding: 14px 0 6px;
+}
+#settings .settings-top h2 {
+  font-size: 24px;
+  line-height: 1.25;
+  letter-spacing: -0.04em;
+  margin: 0;
+  flex: 1;
+}
+#settings .settings-top button {
+  flex: none;
+  min-height: 34px;
+  padding: 4px;
+  width: 34px;
+  border-radius: 50%;
+  font-size: 15px;
+  color: var(--type-sub);
+}
+#settings .font-scope {
+  margin: 0 0 17px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--type-sub);
+}
+#settings .settings-bottom {
+  bottom: 0;
+  padding: 12px 0 16px;
+  border-top: 1px solid var(--type-line);
+}
+#settings .settings-bottom button {
+  flex: 1;
+  min-height: 43px;
+}
+#settings button.primary {
+  background: #08796b;
+  color: white;
+  border-color: #08796b;
+}
+#settings button.primary:hover {
+  background: #066456;
+}
+#fontControls {
+  margin: 0 0 18px;
+  color: var(--type-text);
+}
+#fontControls .type-heading,
+#fontControls .type-range {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+#fontControls label,
+#fontControls .type-heading label {
+  font-size: 14px;
+  font-weight: 650;
+  margin: 0;
+  min-width: 0;
+}
+#fontControls #type-clear {
+  min-height: 30px;
+  padding: 4px;
+  border: 0;
+  font-size: 12px;
+  background: none;
+  color: var(--type-mint);
+}
+#fontControls #type-clear:disabled {
+  color: var(--type-sub);
+  opacity: 0.6;
+  cursor: default;
+}
+#fontControls #type-clear:hover:not(:disabled) {
+  text-decoration: underline;
+}
+#fontControls select {
+  display: block;
+  width: 100%;
+  margin-top: 5px;
+  max-width: 100%;
+  min-height: 42px;
+  text-overflow: ellipsis;
+}
+#fontControls #type-target {
+  margin-top: 3px;
+  font-size: 15px;
+}
+#fontControls .type-sample {
+  background: var(--type-soft);
+  padding: 13px 16px 14px;
+  margin: 14px 0;
+  border-radius: 14px;
+  overflow-wrap: anywhere;
+  color: var(--type-text);
+}
+#fontControls .type-label {
+  display: block;
+  font-size: 10px;
+  color: var(--type-mint);
+  font-weight: 750;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+}
+#fontControls .type-face-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 12px;
+}
+#fontControls .type-range {
+  margin-top: 14px;
+  gap: 3px;
+}
+#fontControls .type-value {
+  font-size: 13px;
+  color: var(--type-mint);
+  font-variant-numeric: tabular-nums;
+}
+#fontControls input[type="range"] {
+  flex: 1 0 100%;
+  width: 100%;
+  min-width: 0;
+  height: 26px;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  accent-color: var(--type-mint);
+  appearance: none;
+  border: 0;
+  box-shadow: none;
+  background: linear-gradient(to right, var(--type-mint) var(--fill), var(--type-line) var(--fill)) center /
+    100% 5px no-repeat;
+}
+#fontControls input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  background: var(--type-bg);
+  border: 4px solid var(--type-mint);
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  box-shadow: 0 1px 5px #26444c30;
+}
+#fontControls #type-copy {
+  margin-top: 12px;
+  width: 100%;
+  color: var(--type-mint);
+  background: var(--type-soft);
+  border: 0;
+}
+#fontControls #type-message:not(:empty) {
+  font-size: 13px;
+  margin: 8px 0 0;
+  color: var(--type-mint);
+}
+#settings .haptic-settings,
+#settings .sync-preference,
+#settings .lesson {
+  padding: 14px 0;
+  margin: 0;
+  border-top: 1px solid var(--type-line);
+  font-size: 14px;
+}
+#settings .haptic-settings h3 {
+  margin: 0 0 7px;
+  font-size: 16px;
+}
+#settings .haptic-settings p,
+#settings .tiny {
+  font-size: 13px;
+  color: var(--type-sub);
+}
+#settings .haptic-toggle,
+#settings .settings-row {
+  margin: 8px 0 12px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+#settings .lesson summary {
+  color: var(--type-mint);
+  cursor: pointer;
+  font-weight: 650;
+}
+#settings :is(input[type="file"], .lesson label) {
+  max-width: 100%;
+  min-width: 0;
+}
+#settings .sync-preference {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: space-between;
+}
+#settings .sync-preference button {
+  font-size: 14px;
+  min-width: 86px;
+  white-space: nowrap;
+  max-width: 46%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--type-mint);
+}
+#settings #cloudStatus {
+  color: var(--type-sub);
+  background: none;
+  padding: 2px 0;
+  text-align: left;
+}
+@media (max-width: 520px) {
+  #settings {
+    padding: 0 16px;
+  }
+  #settings .settings-top {
+    padding: 10px 0 5px;
+  }
+  #settings .settings-bottom {
+    padding: 10px 0;
+  }
+  #settings .font-scope {
+    margin: 0 0 8px;
+  }
+  #fontControls .type-face-row {
+    gap: 8px;
+  }
+  #fontControls select {
+    padding: 8px 6px;
+  }
+  #fontControls .type-range {
+    margin-top: 10px;
+  }
+}
+@media (max-width: 365px) {
+  #fontControls .type-face-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-height: 490px) {
+  #settings .settings-top,
+  #settings .settings-bottom {
+    position: static;
+  }
+}
+/* Allow separately sized type to wrap without moving controls outside the viewport. */
+body #app {
+  overflow-wrap: anywhere;
+}
+body #app :where(.row, .options, .study-dock) > * {
+  min-width: 0;
+  max-width: 100%;
+}
+body #app :is(.study-dock, .card-action-dock) button {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+body .footer-nav button {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+body > header .header-right {
+  min-width: 0;
+}
+body > header .brand-copy {
+  overflow-wrap: anywhere;
+}
+body > header .header-right .xp {
+  white-space: normal;
+}
+@media (max-width: 700px) {
+  body > header .header-right {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  body > header:has(.brand) .brand {
+    min-width: 0;
+    max-width: 44%;
+  }
+  body > header .brand small {
+    white-space: normal;
+  }
+}
+#settings .haptic-settings {
+  padding-inline: 14px;
+  margin-bottom: 12px;
+  border-color: var(--type-line);
+  background: var(--type-field);
+}
+#settings .haptic-settings > p:last-child {
+  margin-bottom: 0;
+}
+#settings {
+  scroll-padding-block: 60px 80px;
+}
+/* Keep the wordmark intact. The toolbar can take a second row if needed. */
+body header .brand-copy {
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+body header .brand-copy small {
+  white-space: normal;
+}
+@media (max-width: 700px) {
+  .large-header body header:has(.brand) {
+    flex-wrap: wrap;
+  }
+  .large-header body > header:has(.brand) .brand {
+    max-width: 100%;
+    min-width: max-content;
+  }
+  .large-header body > header .header-right {
+    flex: 1 1 146px;
+    margin-left: auto;
+  }
+  .large-header header .brand-copy small > span {
+    display: none;
+  }
+}
+@media (max-width: 480px) {
+  .large-nav body .footer-nav,
+  .large-nav body.fit-card-view .footer-nav {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    padding-inline: 5px;
+    gap: 2px;
+  }
+  .large-nav body .footer-nav button {
+    min-width: 0;
+    padding: 4px 1px;
+    grid-column: span 3;
+    line-height: 1.2;
+    max-width: none;
+  }
+  .large-nav body .footer-nav button:nth-child(n + 5) {
+    grid-column: span 4;
+  }
+  .large-nav body .footer-nav:has(button:nth-child(6):last-child) button {
+    grid-column: span 4;
+  }
+}
+@media (min-width: 481px) and (max-width: 735px) {
+  .large-nav body .footer-nav,
+  .large-nav body.fit-card-view .footer-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .large-nav body .footer-nav button {
+    flex: 1 0 auto;
+    max-width: none;
+    padding-inline: 5px;
+  }
+}

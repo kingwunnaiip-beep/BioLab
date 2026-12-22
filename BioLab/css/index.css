@@ -1,0 +1,219 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0 auto;
+  width: min(100% - 36px, 990px);
+  font:
+    16px/1.4 system-ui,
+    sans-serif;
+  color: #1c3546;
+}
+header,
+nav a {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+header {
+  padding: 23px 0;
+}
+header strong {
+  font-size: 27px;
+  letter-spacing: -1.2px;
+}
+header strong span,
+small {
+  color: #08786b;
+}
+header > span {
+  padding-left: 16px;
+  border-left: 1px solid #cddad9;
+  font-weight: 550;
+  font-size: 14px;
+  color: #506474;
+}
+section {
+  background:
+    url(../images/botany.svg) right center / auto 100% no-repeat,
+    linear-gradient(105deg, #e3f6ee, #e8f0fb);
+  padding: 33px 36px;
+  border-radius: 22px;
+}
+small {
+  display: block;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-weight: 750;
+}
+h1 {
+  font-size: clamp(30px, 5vw, 46px);
+  letter-spacing: -0.05em;
+  line-height: 1.13;
+  margin: 7px 0 10px;
+}
+p {
+  margin: 0;
+  color: #48616c;
+}
+nav {
+  margin-top: 22px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px 16px;
+}
+nav a {
+  min-width: 0;
+  background: #fff;
+  text-decoration: none;
+  color: inherit;
+  font-size: 17px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  padding: 16px 20px;
+  border: 1px solid #dde5e9;
+  border-radius: 15px;
+}
+nav img {
+  flex: none;
+  box-sizing: content-box;
+  background: #e7f6f1;
+  padding: 11px;
+  border-radius: 13px;
+}
+nav small {
+  margin-bottom: 2px;
+  font-size: 10px;
+}
+.chapter-copy {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.chapter-progress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 7px;
+  color: #08786b;
+}
+.chapter-progress progress {
+  appearance: none;
+  flex: 1;
+  min-width: 0;
+  height: 6px;
+  border: 0;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #e2ebed;
+  accent-color: currentColor;
+}
+.chapter-progress progress::-webkit-progress-bar {
+  background: transparent;
+}
+.chapter-progress progress::-webkit-progress-value {
+  background: #098678;
+  border-radius: 6px;
+}
+.chapter-progress progress::-moz-progress-bar {
+  background: #098678;
+  border-radius: 6px;
+}
+.percentage {
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+  text-align: right;
+  min-width: 3em;
+  line-height: 1.2;
+}
+.chapter-progress:has(progress[value="0"]) {
+  color: #566d78;
+}
+nav a::after {
+  content: "";
+  margin-left: auto;
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border: solid #7d949a;
+  border-width: 2px 2px 0 0;
+  transform: rotate(45deg);
+}
+nav a:hover,
+nav a:focus-visible {
+  border-color: #08786b;
+  background: #f6fcfa;
+}
+main {
+  padding-bottom: calc(48px + env(safe-area-inset-bottom, 0px));
+}
+@media (max-width: 835px) {
+  section {
+    padding: 28px 24px;
+  }
+  p {
+    max-width: 52%;
+  }
+  nav a {
+    font-size: 16px;
+    padding: 14px;
+    gap: 12px;
+  }
+}
+@media (max-width: 700px) {
+  nav {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-top: 16px;
+  }
+  section {
+    background-position:
+      right -65px center,
+      center;
+    background-size:
+      auto 80%,
+      cover;
+  }
+  p {
+    max-width: 65%;
+    font-size: 14px;
+  }
+  header {
+    padding: 16px 0;
+  }
+}
+@media (max-width: 510px) {
+  section {
+    padding: 23px 18px;
+    background-position:
+      right -64px bottom,
+      center;
+    background-size:
+      auto 65%,
+      cover;
+  }
+  p {
+    max-width: 68%;
+  }
+  nav a {
+    font-size: 15px;
+  }
+}
+@media (max-width: 370px) {
+  nav a {
+    padding: 12px;
+    gap: 10px;
+  }
+  nav img {
+    padding: 8px;
+  }
+  section {
+    background: #e3f6ee;
+  }
+  p {
+    max-width: none;
+  }
+}

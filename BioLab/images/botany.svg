@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 180" fill="none">
+  <defs>
+    <pattern id="dots" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="1" fill="#7fbcae"/></pattern>
+    <g id="leaf">
+      <path d="M0 0Q-3-45 80-49Q60 9 0 0" fill="currentColor"/>
+      <path d="M0 0Q31-24 80-49Q60 9 0 0" fill="#103f55" opacity=".17"/>
+      <path d="M-8 6Q36-30 75-46M22-17l5-17m-5 17 20 2m-1-15 4-11m-4 11 15 1" stroke="#dcf5df" stroke-width="1.2"/>
+    </g>
+  </defs>
+  <circle cx="167" cy="96" r="79" fill="#c7e9df"/>
+  <circle cx="167" cy="96" r="89" stroke="#99d3c7" stroke-dasharray="2 5"/>
+  <circle cx="75" cy="78" r="50" fill="url(#dots)"/>
+  <circle cx="226" cy="51" r="26" fill="#f9d387"/>
+  <path d="M98 202Q130 116 196 41M140 118l-13-51m33 22 49-9m-87 66-37-27m26 48 72-29" stroke="#11665e" stroke-width="3"/>
+  <use href="#leaf" transform="translate(179 62) rotate(-27) scale(.78)" color="#259986"/>
+  <use href="#leaf" transform="translate(134 92) rotate(-86) scale(.81)" color="#55bb97"/>
+  <use href="#leaf" transform="translate(173 86) rotate(31) scale(.88)" color="#138678"/>
+  <use href="#leaf" transform="translate(112 138) rotate(-106) scale(.93)" color="#0b8478"/>
+  <use href="#leaf" transform="translate(140 154) rotate(13) scale(1.14)" color="#40ad8e"/>
+</svg>
